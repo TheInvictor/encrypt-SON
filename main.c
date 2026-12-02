@@ -5,7 +5,7 @@
 static void print_menu(void) //Static meaning function is private to this file only
 {
     printf("\n==============================\n");
-    printf("   C ENCRYPTION TOOLKIT\n");
+    printf("   C ENCRYPTSONN TOOLKIT\n");
     printf("==============================\n");
     printf(" 1. Caesar  - Encrypt\n");
     printf(" 2. Caesar  - Decrypt\n");
