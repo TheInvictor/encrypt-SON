@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+#include "utils.h"
 
 //Printing the menu
 static void print_menu(void) //Static meaning function is private to this file only
@@ -24,8 +24,10 @@ int main()
     do
     {
         print_menu();
-        printf("Choose an option:\n");
-        scanf("%d", &choice);
+        if (!read_int("Choose an option: ", &choice)) 
+        {
+            choice = -1;
+        }
 
         switch (choice)
         {
