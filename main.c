@@ -1,5 +1,8 @@
 #include <stdio.h>
 #include "utils.h"
+#include "caesar.h"
+
+#define MAX_TEXT 1024 //Maximum characters that u can enter for encrypting
 
 //Printing the menu
 static void print_menu(void) //Static meaning function is private to this file only
@@ -19,6 +22,8 @@ static void print_menu(void) //Static meaning function is private to this file o
 //Main Code
 int main()
 {
+    char text[MAX_TEXT]; //Creating the variable for the input
+    char result[MAX_TEXT];
     int choice = -1;
 
     do
@@ -31,13 +36,31 @@ int main()
 
         switch (choice)
         {
-        case 1:
-            printf("Caesar Encrypt for you Mr Bond\n");
-            break;
+        case 1: 
+        //If you enter 1, it will flow on to case 2 either way which includes both 
+        //encrypt and decrypt operations
+        case 2: 
+        {
+            read_line("Enter text: ", text, sizeof text);
 
-        case 2:
-            printf("Decrypting the Caesar Mr Bond\n");
+            int shift;
+            if (!read_int("Enter shift (number): ", &shift)) 
+            {
+                printf("Shift must be a whole number.\n");
+                break;
+            }
+
+            if (choice == 1) 
+            {
+                caesar_encrypt(text, result, shift);
+            } 
+            else 
+            {
+                caesar_decrypt(text, result, shift);
+            }
+            printf("Result: %s\n", result);
             break;
+            }
 
         case 3:
             printf("Brute Forcing the Caesar, Mr Bond\n");
