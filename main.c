@@ -78,10 +78,17 @@ int main()
             }
             printf("Result: %s\n", result);
             break;
-            }
+        }
 
         case 3:
-            printf("Brute Forcing the Caesar, Mr Bond\n");
+            read_line("Enter ciphertext: ", text, sizeof text);
+
+            printf("\nTrying all 25 possible shifts:\n\n");                
+            for (int s = 1; s < 26; s++) 
+            {
+                caesar_decrypt(text, result, s);
+                printf("Shift %2d: %s\n", s, result);
+            }
             break;
 
         case 4:
@@ -113,7 +120,7 @@ int main()
                 choice = 0;
             }
         }
-        
+
     } while (choice != 0);
 
     return 0;
