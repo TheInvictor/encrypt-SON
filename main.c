@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "utils.h"
 #include "caesar.h"
+#include <string.h>
+#include <ctype.h>
 
 #define MAX_TEXT 1024 //Maximum characters that u can enter for encrypting
 
@@ -17,6 +19,22 @@ static void print_menu(void) //Static meaning function is private to this file o
     printf(" 5. Vigenere - Decrypt\n");
     printf(" 6. XOR     - Encrypt/Decrypt a file\n");
     printf(" 0. Exit\n");
+}
+
+//Code for continue
+static int ask_continue(void) {
+    char answer[8];
+
+    while (1) {
+        read_line("\nDo you want to continue? (Y/N): ", answer, sizeof answer);
+
+        if (strlen(answer) == 1) {
+            char c = (char)toupper((unsigned char)answer[0]);
+            if (c == 'Y') return 1;
+            if (c == 'N') return 0;
+        }
+        printf("Please type Y or N.\n");
+    }
 }
 
 //Main Code
@@ -86,6 +104,16 @@ int main()
             printf("Invalid Choice. Try Again\n");
             break;
         }
+
+        if (choice >= 1 && choice <= 6) 
+        {
+            if (!ask_continue()) 
+            {
+                printf("Bye!\n");
+                choice = 0;
+            }
+        }
+        
     } while (choice != 0);
 
     return 0;
