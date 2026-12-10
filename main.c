@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "utils.h"
 #include "caesar.h"
+#include "vigenere.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -42,6 +43,7 @@ int main()
 {
     char text[MAX_TEXT]; //Creating the variable for the input
     char result[MAX_TEXT];
+    char key[64];
     int choice = -1;
 
     do
@@ -91,13 +93,29 @@ int main()
             }
             break;
 
+                    
         case 4:
-            printf("Vigenere Encrypt selected Mr Bond\n");
-            break;
-
         case 5:
-            printf("Vigenere Decrypt selected Mr Bond\n");
+            read_line("Enter text: ", text, sizeof text);
+            read_line("Enter key (letters only): ", key, sizeof key);
+
+            if (!is_valid_key(key)) 
+            {
+                printf("Invalid key! Use letters only (no spaces or digits).\n");
+                break;
+            }
+
+            if (choice == 4) 
+            {
+                vigenere_encrypt(text, result, key);
+            } 
+            else 
+            {
+                vigenere_decrypt(text, result, key);
+            }
+            printf("Result: %s\n", result);
             break;
+            
 
         case 6:
             printf("XOR file tool selected Mr Bond\n");
