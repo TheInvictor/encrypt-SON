@@ -2,6 +2,7 @@
 #include "utils.h"
 #include "caesar.h"
 #include "vigenere.h"
+#include "xorcrypt.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -20,6 +21,31 @@ static void print_menu(void) //Static meaning function is private to this file o
     printf(" 5. Vigenere - Decrypt\n");
     printf(" 6. XOR     - Encrypt/Decrypt a file\n");
     printf(" 0. Exit\n");
+}
+
+static void xor_tool(void) 
+{
+    char in_path[256];
+    char out_path[256];
+    char key[64];
+
+    read_line("Input file: ", in_path, sizeof in_path);
+    read_line("Output file: ", out_path, sizeof out_path);
+    read_line("Key (any characters, not empty): ", key, sizeof key);
+
+    int status = xor_file(in_path, out_path, key);
+
+    if (status == XOR_OK) {
+        printf("Done! Wrote \"%s\"\n", out_path);
+    } else if (status == XOR_ERR_INPUT) {
+        printf("Error: can't open input file \"%s\".\n", in_path);
+    } else if (status == XOR_ERR_OUTPUT) {
+        printf("Error: can't create output file \"%s\".\n", out_path);
+    } else if (status == XOR_ERR_SAME) {
+        printf("Error: input and output must be different files.\n");
+    } else if (status == XOR_ERR_KEY) {
+        printf("Error: the key can't be empty.\n");
+    }
 }
 
 //Code for continue
@@ -118,7 +144,7 @@ int main()
             
 
         case 6:
-            printf("XOR file tool selected Mr Bond\n");
+            xor_tool();
             break;
 
         case 0:
